@@ -1,0 +1,6 @@
+---
+# student_id_last4 is not stored here. run.sh passes it in from the
+# Terraform output, so the value has one source (terraform.tfvars).
+web_root: /var/www/html
+nginx_site_path: /etc/nginx/sites-enabled/default
+summary_path: /out/summary.json
