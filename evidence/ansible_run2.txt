@@ -1,0 +1,38 @@
+
+PLAY [Bootstrap the report container] ******************************************
+
+TASK [Check whether python3 is already installed] ******************************
+ok: [pa3-report]
+
+TASK [Install python3 and python3-apt (first run only)] ************************
+skipping: [pa3-report]
+
+PLAY [Configure nginx and publish the report] **********************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [pa3-report]
+
+TASK [Install nginx] ***********************************************************
+ok: [pa3-report]
+
+TASK [Make sure the web root exists] *******************************************
+ok: [pa3-report]
+
+TASK [Write the nginx site file] ***********************************************
+ok: [pa3-report]
+
+TASK [Read the summary file from the shared volume] ****************************
+ok: [pa3-report]
+
+TASK [Get total_requests from the summary] *************************************
+ok: [pa3-report]
+
+TASK [Write the home page] *****************************************************
+ok: [pa3-report]
+
+TASK [Make sure nginx is running] **********************************************
+ok: [pa3-report]
+
+PLAY RECAP *********************************************************************
+pa3-report                 : ok=9    changed=0    unreachable=0    failed=0    skipped=1    rescued=0    ignored=0   
+

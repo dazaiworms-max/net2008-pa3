@@ -1,0 +1,194 @@
+data.docker_image.app: Reading...
+data.docker_image.app: Read complete after 1s [id=sha256:5bec16df3e8a6703771cc3427243976caf065dc888644ef052a2bf021bc7611d]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+
+Terraform will perform the following actions:
+
+  # docker_container.app will be created
+  + resource "docker_container" "app" {
+      + attach                                      = false
+      + bridge                                      = (known after apply)
+      + command                                     = [
+          + "/data/access.log",
+          + "/out",
+        ]
+      + container_logs                              = (known after apply)
+      + container_read_refresh_timeout_milliseconds = 15000
+      + entrypoint                                  = (known after apply)
+      + env                                         = (known after apply)
+      + exit_code                                   = (known after apply)
+      + hostname                                    = (known after apply)
+      + id                                          = (known after apply)
+      + image                                       = "sha256:5bec16df3e8a6703771cc3427243976caf065dc888644ef052a2bf021bc7611d"
+      + init                                        = (known after apply)
+      + ipc_mode                                    = (known after apply)
+      + log_driver                                  = (known after apply)
+      + logs                                        = false
+      + memory_reservation                          = 0
+      + must_run                                    = false
+      + name                                        = "pa3-app"
+      + network_data                                = (known after apply)
+      + network_mode                                = "bridge"
+      + read_only                                   = false
+      + remove_volumes                              = true
+      + restart                                     = "no"
+      + rm                                          = false
+      + runtime                                     = (known after apply)
+      + security_opts                               = (known after apply)
+      + shm_size                                    = (known after apply)
+      + start                                       = true
+      + stdin_open                                  = false
+      + stop_signal                                 = (known after apply)
+      + stop_timeout                                = (known after apply)
+      + tty                                         = false
+      + wait                                        = false
+      + wait_timeout                                = 60
+
+      + healthcheck (known after apply)
+
+      + labels {
+          + label = "owner"
+          + value = "8293"
+        }
+
+      + networks_advanced {
+          + aliases      = []
+          + name         = "pa3-net"
+            # (3 unchanged attributes hidden)
+        }
+
+      + volumes {
+          + container_path = "/data"
+          + host_path      = "/home/luola/net2008-pa3/data"
+          + read_only      = true
+            # (2 unchanged attributes hidden)
+        }
+      + volumes {
+          + container_path = "/out"
+          + volume_name    = "pa3-out"
+            # (2 unchanged attributes hidden)
+        }
+    }
+
+  # docker_container.report will be created
+  + resource "docker_container" "report" {
+      + attach                                      = false
+      + bridge                                      = (known after apply)
+      + command                                     = [
+          + "sleep",
+          + "infinity",
+        ]
+      + container_logs                              = (known after apply)
+      + container_read_refresh_timeout_milliseconds = 15000
+      + entrypoint                                  = (known after apply)
+      + env                                         = (known after apply)
+      + exit_code                                   = (known after apply)
+      + hostname                                    = (known after apply)
+      + id                                          = (known after apply)
+      + image                                       = (known after apply)
+      + init                                        = (known after apply)
+      + ipc_mode                                    = (known after apply)
+      + log_driver                                  = (known after apply)
+      + logs                                        = false
+      + memory_reservation                          = 0
+      + must_run                                    = true
+      + name                                        = "pa3-report"
+      + network_data                                = (known after apply)
+      + network_mode                                = "bridge"
+      + read_only                                   = false
+      + remove_volumes                              = true
+      + restart                                     = "no"
+      + rm                                          = false
+      + runtime                                     = (known after apply)
+      + security_opts                               = (known after apply)
+      + shm_size                                    = (known after apply)
+      + start                                       = true
+      + stdin_open                                  = false
+      + stop_signal                                 = (known after apply)
+      + stop_timeout                                = (known after apply)
+      + tty                                         = false
+      + wait                                        = false
+      + wait_timeout                                = 60
+
+      + healthcheck (known after apply)
+
+      + labels {
+          + label = "owner"
+          + value = "8293"
+        }
+
+      + networks_advanced {
+          + aliases      = []
+          + name         = "pa3-net"
+            # (3 unchanged attributes hidden)
+        }
+
+      + ports {
+          + external = 8800
+          + internal = 80
+          + ip       = "0.0.0.0"
+          + protocol = "tcp"
+        }
+
+      + volumes {
+          + container_path = "/out"
+          + volume_name    = "pa3-out"
+            # (2 unchanged attributes hidden)
+        }
+    }
+
+  # docker_image.debian will be created
+  + resource "docker_image" "debian" {
+      + id           = (known after apply)
+      + image_id     = (known after apply)
+      + keep_locally = true
+      + name         = "debian:bookworm-slim"
+      + repo_digest  = (known after apply)
+    }
+
+  # docker_network.pa3 will be created
+  + resource "docker_network" "pa3" {
+      + driver      = (known after apply)
+      + id          = (known after apply)
+      + internal    = (known after apply)
+      + ipam_driver = "default"
+      + name        = "pa3-net"
+      + options     = (known after apply)
+      + scope       = (known after apply)
+
+      + ipam_config (known after apply)
+    }
+
+  # docker_volume.out will be created
+  + resource "docker_volume" "out" {
+      + driver     = (known after apply)
+      + id         = (known after apply)
+      + mountpoint = (known after apply)
+      + name       = "pa3-out"
+    }
+
+Plan: 5 to add, 0 to change, 0 to destroy.
+
+Changes to Outputs:
+  + report_url       = "http://localhost:8800"
+  + student_id_last4 = "8293"
+docker_volume.out: Creating...
+docker_image.debian: Creating...
+docker_network.pa3: Creating...
+docker_volume.out: Creation complete after 0s [id=pa3-out]
+docker_network.pa3: Creation complete after 2s [id=c81946f1ff0d2f6182c4db7b2007e5a3eb874e1e4f8cc80901fc3cabe263da45]
+docker_container.app: Creating...
+docker_image.debian: Creation complete after 3s [id=sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0edebian:bookworm-slim]
+docker_container.report: Creating...
+docker_container.app: Creation complete after 2s [id=6855b416a7f4b0f95165abfe7ea3fa8d1b711217b016c52de07a1c8105ca1599]
+docker_container.report: Creation complete after 1s [id=6368c50e415e72a4bd75455c8f0fe702f20a8c3b4579589874cc4db402b2196f]
+
+Apply complete! Resources: 5 added, 0 changed, 0 destroyed.
+
+Outputs:
+
+report_url = "http://localhost:8800"
+student_id_last4 = "8293"
