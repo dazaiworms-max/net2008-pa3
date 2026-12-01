@@ -1,0 +1,66 @@
+---
+# Play 1: give the container Python (it has none at the start).
+# On a second run the install is skipped, so nothing changes.
+- name: Bootstrap the report container
+  hosts: report
+  gather_facts: false
+  tasks:
+    - name: Check whether python3 is already installed
+      ansible.builtin.raw: command -v python3 || true
+      register: python_check
+      changed_when: false
+
+    - name: Install python3 and python3-apt (first run only)
+      ansible.builtin.raw: apt-get update -qq && apt-get install -y -qq python3 python3-apt
+      when: python_check.stdout | trim == ""
+
+# Play 2: nginx, the site file and the home page
+- name: Configure nginx and publish the report
+  hosts: report
+  tasks:
+    - name: Install nginx
+      ansible.builtin.apt:
+        name: nginx
+        state: present
+        update_cache: true
+        cache_valid_time: 3600
+
+    - name: Make sure the web root exists
+      ansible.builtin.file:
+        path: "{{ web_root }}"
+        state: directory
+        mode: "0755"
+
+    - name: Write the nginx site file
+      ansible.builtin.template:
+        src: site.conf.j2
+        dest: "{{ nginx_site_path }}"
+        mode: "0644"
+      notify: Reload nginx
+
+    - name: Read the summary file from the shared volume
+      ansible.builtin.slurp:
+        src: "{{ summary_path }}"
+      register: summary_file
+
+    - name: Get total_requests from the summary
+      ansible.builtin.set_fact:
+        total_requests: "{{ (summary_file.content | b64decode | from_json).total_requests }}"
+
+    - name: Write the home page
+      ansible.builtin.template:
+        src: index.html.j2
+        dest: "{{ web_root }}/index.html"
+        mode: "0644"
+      notify: Reload nginx
+
+    - name: Make sure nginx is running
+      ansible.builtin.service:
+        name: nginx
+        state: started
+
+  handlers:
+    - name: Reload nginx
+      ansible.builtin.service:
+        name: nginx
+        state: reloaded
